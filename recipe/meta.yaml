@@ -1,6 +1,6 @@
 {% set name = "occt" %}
 {% set version = "8.0.1" %}
-{% set build = 1002 %}  # AstoCAD: above conda-forge's build numbers; one more per AstoCAD tag
+{% set build = 1003 %}  # AstoCAD: above conda-forge's build numbers; one more per AstoCAD tag
 
 {% set build = build + 100 %}   # [variant == "novtk"]
 {% set build = build + 200 %}   # [variant == "all"]
@@ -12,10 +12,11 @@ package:
 
 source:
   # AstoCAD: realthunder/OCCT LinkVibe-801 (8.0.1) + BRepFeat_Form fix (realthunder/OCCT#5),
-  # with BRepGProp and BRep_CurveRepresentation back to upstream 8.0.1 and a faster Thickness
-  fn: {{ name }}-{{ version }}-astocad2.tar.gz
-  url: https://github.com/AstoCAD/OCCT/archive/refs/tags/V8_0_1-astocad2.tar.gz
-  sha256: 549ee251bcad7e7870339a3b636fea1e58673ede136d8aba21ef76c8a160fa5b
+  # with BRepGProp and BRep_CurveRepresentation back to upstream 8.0.1, a faster Thickness
+  # and the right derivative for sweeps with an auxiliary spine by arc length
+  fn: {{ name }}-{{ version }}-astocad3.tar.gz
+  url: https://github.com/AstoCAD/OCCT/archive/refs/tags/V8_0_1-astocad3.tar.gz
+  sha256: 09e80ac27ba92e516369eeb015b3a32cc522379a2cacfd0f513e41f17ec12bdf
   patches:
     - patches/switch-vtk-freetype-cmake-order.patch
 
