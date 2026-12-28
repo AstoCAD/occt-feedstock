@@ -46,6 +46,7 @@ requirements:
     - rapidjson
     - tbb-devel                     # [variant=='all']
     - vtk                           # [variant=='all']
+    - fast_float <9                 # [variant=='all']  VTK 9.7.0 does not find 9
     - xorg-libx11                   # [linux]
     - xorg-libxt                    # [linux]
     - xorg-xorgproto                # [linux]
